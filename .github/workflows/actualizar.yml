@@ -1,0 +1,83 @@
+name: Actualizar beneficios
+
+on:
+  schedule:
+    - cron: '23 10 * * *' # todos los días, 7:23 en Chile (6:23 en invierno)
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+# sin permisos por defecto: cada parte recibe solo el que necesita
+permissions: {}
+
+concurrency:
+  group: sitio
+  cancel-in-progress: false
+
+env:
+  TZ: America/Santiago
+  PYTHONIOENCODING: utf-8
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Leer las páginas de beneficios
+        id: leer
+        if: github.event_name != 'push' || hashFiles('datos/indice.json') == ''
+        run: python3 actualizar.py
+
+      - name: Revisar que los datos sean seguros
+        run: python3 actualizar.py --revisar
+
+      - name: Guardar la lista de hoy
+        if: steps.leer.outcome == 'success'
+        env:
+          LLAVE: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -f datos/_resumen.json
+          git add datos
+          if ! git diff --cached --quiet; then
+            git commit -m "Lista del $(date +%F)"
+            git push "https://x-access-token:${LLAVE}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
+          fi
+
+  publicar:
+    needs: datos
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.sitio.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Revisar y armar el sitio
+        run: |
+          python3 actualizar.py --revisar
+          mkdir publico
+          cp -r index.html app.js sw.js manifest.webmanifest iconos datos publico/
+
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: publico
+      - id: sitio
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
