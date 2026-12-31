@@ -62,7 +62,7 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.sitio.outputs.page_url }}
+      url: ${{ steps.sitio.outputs.page_url || steps.sitio2.outputs.page_url }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -79,5 +79,12 @@ jobs:
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: publico
+      # GitHub a veces falla por unos segundos al publicar: si pasa, se espera y se intenta otra vez
       - id: sitio
+        continue-on-error: true
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - if: steps.sitio.outcome == 'failure'
+        run: sleep 60
+      - id: sitio2
+        if: steps.sitio.outcome == 'failure'
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
