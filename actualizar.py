@@ -130,6 +130,41 @@ def pasada(x):
     return bool(nombrados) and not nombrados & {(HOY.month - 1 + n) % 12 for n in range(4)}
 
 
+# los enlaces vienen de paginas ajenas: solo pasan los que llevan a sitios conocidos
+SITIOS = set('''abc.cl bancochile.cl bancoestado.cl bancofalabella.cl bancoripley.cl bancosecurity.cl bci.cl beneficioscoopeuch.cl bice.cl caja18.cl
+cajalosandes.cl chocale.cl clarochile.cl consorcio.cl copecpay.cl easy.cl entel.cl fullcopec.cl internacional.cl itau.cl itaubeneficios.cl jumbo.cl laaraucana.cl
+losheroes.cl machbank.cl meganoticias.cl mercadolibre.cl mercadopago.cl movistar.cl mundoachs.cl paris.cl pedidosya.cl portalbeneficios.cl radioagricultura.cl rutpay.cl
+santaisabel.cl santander.cl sbpay.cl scotiabank.cl tarjetacencosud.cl tarjetaliderbci.cl tarjetiando.cl tenpo.cl uber.com wom.cl zurich.cl'''.split())
+CAMPOS = {'com', 'big', 'det', 'dias', 'cat', 'hasta', 'nota', 'como', 'url', 'inicia', 'desde', 'reg'}
+
+
+def sitio_conocido(url):
+    m = re.fullmatch(r'https://([a-z0-9.-]+)(?:[/?#][^\s"<>\\\\]*)?', url)
+    return bool(m) and '.'.join(m[1].split('.')[-2:]) in SITIOS
+
+
+def revisar_todo():
+    """Ultima barrera antes de publicar: si algo no calza, falla y el sitio queda como estaba."""
+    malos, total = [], 0
+    for g in sorted(DATOS.glob('*.json')):
+        d = json.loads(g.read_text('utf-8'))
+        if g.stem == '_resumen':
+            continue
+        if not re.fullmatch(r'[a-z0-9]+(-\d+)?', g.stem) or g.stat().st_size > 400_000:
+            malos.append(f'{g.name}: nombre o tamano raro')
+        if g.stem == 'indice':
+            if not all(isinstance(n, int) for n in d['n'].values()):
+                malos.append('indice: cantidades raras')
+            continue
+        for i in d['items']:
+            total += 1
+            textos = [str(x) for v in i.values() for x in (v if isinstance(v, list) else [v])]
+            if set(i) - CAMPOS or not sitio_conocido(i.get('url', '')) or any(len(x) > 700 or re.search(r'<\s*[a-z/!]|javascript:|[\x00-\x08\u202a-\u202e\u2066-\u2069]', x, re.I) for x in textos):
+                malos.append(f"{g.stem}: {i.get('com')} {i.get('url')}")
+    print(f'REVISADOS {total} beneficios. ' + ('TODO SEGURO' if not malos and total else 'NO SE PUBLICA: ' + ' | '.join(malos[:8] or ['sin datos'])))
+    return not malos and total > 0
+
+
 UN_DIA = r'(?:lunes|martes|miercoles|jueves|viernes|sabados?|domingos?)'
 VARIOS = rf'{UN_DIA}(?:(?:\s*,\s*(?:y\s+)?|\s+y\s+)(?:los\s+)?{UN_DIA})'
 
@@ -219,7 +254,7 @@ def convertir(o, slug):
     if m := re.search(r'\b(\d|seis|ocho) primeros digitos', t):
         como.append(f'En compras online, escribe los {m[1]} primeros dígitos de tu tarjeta como cupón.')
     url = o.get('cta_url') or ''
-    oficial = bool(re.match(r'https://[^\s"<>]+$', url)) and len(url) < 400
+    oficial = sitio_conocido(url) and len(url) < 400
     r = {'com': com, 'big': big, 'det': det, 'dias': dias, 'cat': cat, 'hasta': fin.isoformat() if fin else '', 'nota': ' '.join(nota), 'como': ' '.join(como),
          'url': url if oficial else BASE + slug}
     if ini and ini > HOY:
@@ -395,6 +430,8 @@ def comprobar(ruta):
 
 
 def main():
+    if sys.argv[1:] == ['--revisar']:
+        sys.exit(0 if revisar_todo() else 1)
     if len(sys.argv) == 3 and sys.argv[1] in ('--cargas', '--comprobar'):
         return (cargas if sys.argv[1] == '--cargas' else comprobar)(sys.argv[2])
     todas = list(dict.fromkeys([*PORTAL, *TARJETIANDO, 'cheroes', *(g.stem for g in sorted(MANUAL.glob('*.json')))]))

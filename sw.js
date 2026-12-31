@@ -1,6 +1,6 @@
 // Primero internet, para mostrar siempre lo último. Si no hay señal, lo último que se guardó.
 const CAJA = 'beneficios-1';
-const BASE = ['./', 'datos/indice.json', 'iconos/icono-192.png'];
+const BASE = ['./', 'app.js', 'datos/indice.json', 'iconos/icono-192.png'];
 
 self.addEventListener('install', e => {
   self.skipWaiting();
