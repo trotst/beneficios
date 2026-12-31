@@ -1,0 +1,32 @@
+{
+ "revisado": "2026-12-31",
+ "items": [
+  {
+   "com": "Uber Eats",
+   "big": "Envío $0",
+   "det": "En restaurantes, sobre un pedido mínimo",
+   "dias": "*",
+   "cat": "Delivery",
+   "nota": "Las condiciones pueden haber cambiado: confírmalas en la app.",
+   "url": "https://www.uber.com/es-CL/newsroom/uber-one-la-nueva-membresia-de-uber-llega-a-chile"
+  },
+  {
+   "com": "UberX",
+   "big": "5%",
+   "det": "Descuento en viajes",
+   "dias": "*",
+   "cat": "Transporte",
+   "nota": "Las condiciones pueden haber cambiado: confírmalas en la app.",
+   "url": "https://www.uber.com/es-CL/newsroom/uber-one-la-nueva-membresia-de-uber-llega-a-chile"
+  },
+  {
+   "com": "Uber Black y Comfort",
+   "big": "10%",
+   "det": "Descuento en viajes",
+   "dias": "*",
+   "cat": "Transporte",
+   "nota": "Las condiciones pueden haber cambiado: confírmalas en la app.",
+   "url": "https://www.uber.com/es-CL/newsroom/uber-one-la-nueva-membresia-de-uber-llega-a-chile"
+  }
+ ]
+}
