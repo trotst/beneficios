@@ -12,7 +12,7 @@ const SRV=[
 ['entel','Entel','Telefonía','club entel|app entel'],['wom','WOM','Telefonía',''],['claro','Claro','Telefonía','claro club|mi claro'],['movistar','Movistar','Telefonía','mi movistar|club movistar'],
 ['bchile','Banco de Chile','Bancos y tarjetas','mi banco|banco edwards|mi pass|bancochile'],['santander','Santander','Bancos y tarjetas','santander pass'],['bestado','BancoEstado','Bancos y tarjetas','cuentarut|banco estado'],['bci','Bci','Bancos y tarjetas','bci movil'],['liderbci','Lider Bci','Bancos y tarjetas','tarjeta lider'],['falabella','Banco Falabella / CMR','Bancos y tarjetas','banco falabella|cmr|cmr falabella','falabella'],['scotia','Scotiabank','Bancos y tarjetas',''],['cencosud','Cencosud Scotiabank','Bancos y tarjetas','tarjeta cencosud'],['consorcio','Banco Consorcio','Bancos y tarjetas','consorcio'],['ripley','Banco Ripley','Bancos y tarjetas','ripley'],['bice','Banco BICE','Bancos y tarjetas','bice'],['itau','Itaú','Bancos y tarjetas','banco itau'],['hites','Tarjeta Hites','Bancos y tarjetas','hites'],['tenpo','Tenpo','Bancos y tarjetas',''],['mach','MACHBANK','Bancos y tarjetas','mach'],['mpago','Mercado Pago','Bancos y tarjetas',''],['heroes','Prepago Los Héroes','Bancos y tarjetas','los heroes'],['mcard','Alguna Mastercard','Bancos y tarjetas','mastercard'],
 ['uberone','Uber One','Suscripciones','','uber|uber eats'],['peya','PedidosYa Plus','Suscripciones','','pedidosya|pedidos ya'],['meli','Meli+','Suscripciones','meli mas','mercado libre'],['jumbo','Jumbo Prime','Suscripciones','','jumbo'],
-['andes','Caja Los Andes','Clubes y cajas','los andes'],['copec','App Copec / Copec Pay','Clubes y cajas','copec|copec pay|app copec'],['muvi','Cinemark Muvi Club','Clubes y cajas','muvi club','cinemark'],['cinepolis','Club Cinépolis','Clubes y cajas','','cinepolis'],['cineplanet','Cineplanet Socio','Clubes y cajas','','cineplanet'],
+['andes','Caja Los Andes','Clubes y cajas','los andes'],['copec','App Copec / Copec Pay','Clubes y cajas','copec|copec pay|app copec'],['shell','App Shell','Clubes y cajas','shell|micopiloto|mi copiloto'],['aramco','App Aramco','Clubes y cajas','aramco|aramco estaciones|petrobras'],['muvi','Cinemark Muvi Club','Clubes y cajas','muvi club','cinemark'],['cinepolis','Club Cinépolis','Clubes y cajas','','cinepolis'],['cineplanet','Cineplanet Socio','Clubes y cajas','','cineplanet'],
 ['security','Banco Security','Bancos y tarjetas',''],['internacional','Banco Internacional','Bancos y tarjetas',''],['coopeuch','Coopeuch','Bancos y tarjetas','dale coopeuch'],['abc','Tarjeta ABC','Bancos y tarjetas','abc|abcdin|la polar'],['sbpay','SBpay','Bancos y tarjetas',''],['rutpay','Rutpay','Bancos y tarjetas',''],
 ['araucana','Caja La Araucana','Clubes y cajas','la araucana'],['cheroes','Caja Los Héroes','Clubes y cajas',''],['caja18','Caja 18','Clubes y cajas',''],['fullcopec','Full Copec','Clubes y cajas',''],['zurich','Mundo Zurich','Clubes y cajas','zurich'],
 ['buk','Buk','Beneficios del trabajo',''],['pluxee','Pluxee','Beneficios del trabajo','sodexo'],['edenred','Edenred','Beneficios del trabajo',''],['gointegro','GOintegro','Beneficios del trabajo',''],['achs','Mundo ACHS','Beneficios del trabajo','achs']];
@@ -50,7 +50,7 @@ try{const g=JSON.parse(localStorage.getItem(LC)||'{}');cata=g.cata||{};indice=g.
 const auto=id=>Number(indice?.n?.[id])||0;
 const vivos=id=>{const h=iso(mas(0));return Math.max(0,auto(id)-Object.entries(indice?.v?.[id]||{}).reduce((s,[f,n])=>s+(f<h?+n||0:0),0))};
 const guardarCat=()=>{try{const m=new Set(mios());localStorage.setItem(LC,JSON.stringify({indice,cata:Object.fromEntries(Object.entries(cata).filter(([k])=>m.has(k)))}))}catch{}};
-const TX=['com','big','det','dias','cat','hasta','nota','como','url','inicia','desde'];
+const TX=['com','big','det','dias','cat','hasta','nota','como','url','inicia','desde','con'];
 const pulir=(i,srv,k)=>{const o={srv,k,deCat:1};for(const x of TX)o[x]=typeof i?.[x]==='string'?i[x]:'';for(const x of['hasta','inicia','desde'])if(!/^\d{4}-\d\d-\d\d$/.test(o[x]))o[x]='';if(!CATS.includes(o.cat))o.cat='Otros';o.com=o.com.replace(/([a-záéíóúñ]{3})-?[1-9]$/,'$1');if(Array.isArray(i?.reg))o.reg=i.reg;return o};
 const leer=p=>fetch('datos/'+p+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null);
 const vistos=new Set();let sinRed=false;
@@ -97,12 +97,14 @@ const idDe=t=>reconocer(t)?.[0]||('x-'+slug(t));
 const S={v:'',ver:{},dia:0,cat:'',facil:false,app:'',qa:'',qe:'',form:null};
 // qué complica cobrar un beneficio; vacío = basta con mostrar el código o pagar con la tarjeta
 const PM=new WeakMap();
-function pide(b){if(!PM.has(b))PM.set(b,calcPide(b));return PM.get(b)}
+// descuentos de bencineras que además exigen una tarjeta (con = su id) o ser de un grupo (con = '*')
+const falta=b=>!b.con?'':b.con==='*'?(/ para /.test(b.com)?'Solo para ese grupo':'Necesitas esa tarjeta'):docs['s-'+b.con]?'':'Necesitas '+nombre(b.con);
+function pide(b){if(falta(b))return falta(b);if(!PM.has(b))PM.set(b,calcPide(b));return PM.get(b)}
 function calcPide(b){
   const t=norm([b.big,b.det,b.nota].join(' ')),c=norm(b.como);
   if(/nuev[oa]s|primera (compra|suscripcion)/.test(t))return'Solo clientes nuevos';
   if(/compra minima|minim[ao] de|(compras?|pedidos?) sobre/.test(t))return'Compra mínima';
-  if(/canje|cambia tus|puntos/.test(t))return'Usa tus puntos';
+  if(/canje|cambia tus|puntos/.test(t)&&!/\b(acumula|suma)\b/.test(t))return'Usa tus puntos';
   if(/cupon|sorteo/.test(t+' '+c.replace(/sin cupon/g,''))||/registra tu/.test(c))return'Cupón o registro previo';
   if(/american express|platinum|black|signature|infinite|limitless|visa credito|solo con /.test(t))return'Tarjeta o plan específico';
   return'';
@@ -114,7 +116,7 @@ const edad=f=>Math.round((deIso(iso(mas(0)))-deIso(f))/864e5);
 const DL=['los domingos','los lunes','los martes','los miércoles','los jueves','los viernes','los sábados'];
 const cuando=s=>s==='*'?'Todos los días':!s?'Día no informado':s.length===1?'Solo '+DL[L.indexOf(s)]:(x=>'Los '+x.slice(0,-1).join(', ')+' y '+x.at(-1))([...'LMXJVSD'].filter(c=>s.includes(c)).map(c=>DL[L.indexOf(c)].slice(4)));
 // con qué se cobra, según las condiciones publicadas
-const medio=b=>{const n=b.nota||'',x=nombre(b.srv).replace(/^Alguna/,'alguna');if(/d[ée]bito/i.test(n)||!/tarjetas?( de|:) cr[ée]dito/i.test(n))return'Con '+x;const v=/visa/i.test(n),m=/mastercard/i.test(n);return'Con tarjeta de crédito '+(v!==m?(v?'Visa ':'Mastercard '):'')+x};
+const medio=b=>{const n=b.nota||'',x=nombre(b.con&&b.con!=='*'?b.con:b.srv).replace(/^Alguna/,'alguna');if(/d[ée]bito|prepago/i.test(n)||!/tarjetas?( de|:) cr[ée]dito/i.test(n))return'Con '+x;const v=/visa/i.test(n),m=/mastercard/i.test(n);return'Con tarjeta de crédito '+(v!==m?(v?'Visa ':'Mastercard '):'')+x};
 const pasos=b=>b.como||(b.srv==='entel'?COMO.entel:'')||'La fuente no da los pasos. '+({'Bancos y tarjetas':`Lo habitual es pagar con ${nombre(b.srv)} y avisar antes.`,'Telefonía':`Lo habitual es mostrar en caja el código que da la app de ${nombre(b.srv)}.`,'Clubes y cajas':/^Caja/.test(nombre(b.srv))?`Lo habitual es decir en el local que eres de ${nombre(b.srv)} y dar tu RUT.`:'Lo habitual es activarlo o pagar desde su app.'}[SRV.find(s=>s[0]===b.srv)?.[2]]||'')+' Confírmalo antes de pagar.';
 // en portada no se repite el monto que ya va en grande: "30% dcto. en todo el menú" queda "En todo el menú"
 const breve=b=>{const m=/^(?:obt[ée]n |aprovecha |disfruta )?(?:un |de )?(\d+ ?%)(?: de\b)?(?: (?:dcto|dto|descuento)\b\.?)?\s*/i.exec(b.det),r=m&&m[1].replace(' ','')===b.big?b.det.slice(m[0].length):b.det;return r.length>3?r[0].toUpperCase()+r.slice(1):''};
@@ -137,24 +139,26 @@ function sugeridos(v,d,fijo){
   for(let tope=1;tope<4&&r.length<6;tope++)for(const b of bueno.length>2?bueno:c){const k=slug(b.com);if(r.length>5)break;if(com.has(k)||(n[b.cat]||0)>=tope)continue;com.add(k);n[b.cat]=(n[b.cat]||0)+1;r.push(b)}
   return r;
 }
+// de los vigentes en un día: si el banco y la bencinera publican el mismo, queda el que dice cuánto se descuenta por litro
+const utiles=bs=>{const l=b=>/\/L$/.test(b.big),par=(o,b)=>o.con===b.srv&&norm(b.com).includes(o.srv);return bs.filter(b=>b.con?!bs.some(x=>par(b,x)&&l(x)):l(b)||!bs.some(o=>o.con&&par(o,b)&&o.dias===b.dias))};
 function pintarDia(){
-  const m=new Set(mios()),bs=todos().filter(b=>m.has(b.srv)),D=[0,1,2,3,4,5,6].map(mas),ini=!S.cat;
+  const m=new Set(mios()),bs=todos().filter(b=>m.has(b.srv)&&!falta(b)),D=[0,1,2,3,4,5,6].map(mas),ini=!S.cat;
   const val=(b,d)=>!['vencido','antes'].includes(vigencia(b,iso(d)).e),fijo=(b,d)=>b.dias&&b.dias!=='*'&&b.dias.includes(L[d.getDay()]);
-  const sirve=(b,d)=>val(b,d)&&(!b.dias||b.dias==='*'||fijo(b,d)),tipo=b=>b.cat||'Otros';
+  const sirven=(x,d)=>utiles(x.filter(b=>val(b,d))),sirve=(b,d)=>!b.dias||b.dias==='*'||fijo(b,d),tipo=b=>b.cat||'Otros';
   $('l-ini').hidden=!ini;$('semana').hidden=$('cats').hidden=$('l-dia').hidden=ini;
   if(ini){
     if(!m.size){$('l-ini').innerHTML=vacio('Primero marca tus apps','Así aparecen solo los descuentos que puedes usar.','<button class="pri" data-a="ir" data-v="elegir">Elegir mis apps</button>');return}
-    const falta=mios().some(i=>auto(i)&&!cata[i]);
-    if(!bs.length&&(falta||!indice)){$('l-ini').innerHTML=sinRed?vacio('Sin conexión','Conéctate a internet para traer tus descuentos la primera vez.','<button class="pri" data-a="reintentar">Reintentar</button>'):vacio('Cargando tus descuentos','Toma unos segundos.');return}
+    const espera=mios().some(i=>auto(i)&&!cata[i]);
+    if(!bs.length&&(espera||!indice)){$('l-ini').innerHTML=sinRed?vacio('Sin conexión','Conéctate a internet para traer tus descuentos la primera vez.','<button class="pri" data-a="reintentar">Reintentar</button>'):vacio('Cargando tus descuentos','Toma unos segundos.');return}
     if(!bs.length){$('l-ini').innerHTML=vacio('Todavía no hay descuentos para mostrar','Marca otra app o tarjeta que tengas. Si tu trabajo usa Buk o algo parecido, puedes anotar esos beneficios en Buscar.','<button class="pri" data-a="ir" data-v="elegir">Marcar otra app</button>');return}
-    const v=bs.filter(b=>sirve(b,D[0])),r=sugeridos(v,D[0],fijo);
+    const v=sirven(bs,D[0]).filter(b=>sirve(b,D[0])),r=sugeridos(v,D[0],fijo);
     $('l-ini').innerHTML=(r.length?tit('Puedes usar hoy')+'<p class="nota">Toca uno para ver cómo se usa.</p>'+lista(r,iso(D[0])):v.length?'':vacio('Hoy no hay descuentos','Los nuevos aparecerán aquí cuando se publiquen.'))+(v.length?tit('¿Qué vas a comprar?')+`<div class="tipos">${CATS.map(c=>[c,v.filter(b=>tipo(b)===c).length]).filter(x=>x[1]).map(([c,n])=>`<button data-a="cat" data-c="${c}" aria-label="${c}, ${n} ${n===1?'descuento':'descuentos'}">${ic(c)}${c}<small>${n}</small></button>`).join('')}</div>`:'')+'<button class="ver-mas" data-a="cat" data-c="todo">Ver todo y otros días</button>';
     return;
   }
-  const deTipo=bs.filter(b=>S.cat==='todo'||tipo(b)===S.cat),N=D.map(d=>deTipo.filter(b=>val(b,d)&&fijo(b,d)).length),tope=Math.max(...N,1);
+  const deTipo=bs.filter(b=>S.cat==='todo'||tipo(b)===S.cat),N=D.map(d=>sirven(deTipo,d).filter(b=>fijo(b,d)).length),tope=Math.max(...N,1);
   $('dias').innerHTML=D.map((d,i)=>`<button data-a="dia" data-n="${i}" aria-pressed="${S.dia===i}" aria-label="${DN[d.getDay()]} ${d.getDate()}, ${N[i]} ${N[i]===1?'beneficio':'beneficios'}"><div class="bar" style="height:${Math.round(N[i]/tope*76)}%"><i>${N[i]}</i></div><span>${i?DN[d.getDay()]:'Hoy'}</span><b>${d.getDate()}</b></button>`).join('');
   $('cats').innerHTML=`<button data-a="cat" data-c="">${ic('atras')}Volver</button><button data-a="facil" aria-pressed="${S.facil}">${ic('ok')}Solo fáciles</button>`;
-  const d=D[S.dia],di=iso(d),ver=deTipo.filter(b=>val(b,d)&&(!S.facil||!pide(b))).sort((a,b)=>!!pide(a)-!!pide(b)||(a.big==='Ver')-(b.big==='Ver')||pop(b)-pop(a)||orden(a,b)),a=ver.filter(b=>fijo(b,d)),t=ver.filter(b=>b.dias==='*'),x=ver.filter(b=>!b.dias);
+  const d=D[S.dia],di=iso(d),ver=sirven(deTipo,d).filter(b=>!S.facil||!pide(b)).sort((a,b)=>!!pide(a)-!!pide(b)||(a.big==='Ver')-(b.big==='Ver')||pop(b)-pop(a)||orden(a,b)),a=ver.filter(b=>fijo(b,d)),t=ver.filter(b=>b.dias==='*'),x=ver.filter(b=>!b.dias);
   const cual=S.dia?'el '+['domingo','lunes','martes','miércoles','jueves','viernes','sábado'][d.getDay()]:'hoy',que=S.cat==='todo'?'Solo':S.cat+', solo';
   $('l-dia').innerHTML=(a.length?tit(que+' '+cual,a.length)+lista(a,di,'a'):'')+(t.length?tit('Todos los días',t.length)+lista(t,di,'t'):'')+(x.length?tit('Sin día informado',x.length)+`<p class="nota">La fuente no dice qué días sirven. Confírmalo antes de pagar.</p>${lista(x,di,'x')}`:'')||vacio('Nada para '+cual,'Prueba con otro día.');
 }

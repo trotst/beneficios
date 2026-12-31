@@ -131,11 +131,11 @@ def pasada(x):
 
 
 # los enlaces vienen de paginas ajenas: solo pasan los que llevan a sitios conocidos
-SITIOS = set('''abc.cl bancochile.cl bancoestado.cl bancofalabella.cl bancoripley.cl bancosecurity.cl bci.cl beneficioscoopeuch.cl bice.cl caja18.cl
+SITIOS = set('''abc.cl aramcoestaciones.cl bancochile.cl bancoestado.cl bancofalabella.cl bancoripley.cl bancosecurity.cl bci.cl beneficioscoopeuch.cl bice.cl caja18.cl
 cajalosandes.cl chocale.cl clarochile.cl consorcio.cl copecpay.cl easy.cl entel.cl fullcopec.cl internacional.cl itau.cl itaubeneficios.cl jumbo.cl laaraucana.cl
 losheroes.cl machbank.cl meganoticias.cl mercadolibre.cl mercadopago.cl movistar.cl mundoachs.cl paris.cl pedidosya.cl portalbeneficios.cl radioagricultura.cl rutpay.cl
-santaisabel.cl santander.cl sbpay.cl scotiabank.cl tarjetacencosud.cl tarjetaliderbci.cl tarjetiando.cl tenpo.cl uber.com wom.cl zurich.cl'''.split())
-CAMPOS = {'com', 'big', 'det', 'dias', 'cat', 'hasta', 'nota', 'como', 'url', 'inicia', 'desde', 'reg'}
+santaisabel.cl santander.cl sbpay.cl scotiabank.cl shell.cl tarjetacencosud.cl tarjetaliderbci.cl tarjetiando.cl tenpo.cl uber.com wom.cl zurich.cl'''.split())
+CAMPOS = {'com', 'big', 'det', 'dias', 'cat', 'hasta', 'nota', 'como', 'url', 'inicia', 'desde', 'reg', 'con'}
 
 
 def sitio_conocido(url):
@@ -159,7 +159,7 @@ def revisar_todo():
         for i in d['items']:
             total += 1
             textos = [str(x) for v in i.values() for x in (v if isinstance(v, list) else [v])]
-            if set(i) - CAMPOS or not sitio_conocido(i.get('url', '')) or any(len(x) > 700 or re.search(r'<\s*[a-z/!]|javascript:|[\x00-\x08\u202a-\u202e\u2066-\u2069]', x, re.I) for x in textos):
+            if set(i) - CAMPOS or not re.fullmatch(r'\*|[a-z0-9]*', i.get('con', '')) or not sitio_conocido(i.get('url', '')) or any(len(x) > 700 or re.search(r'<\s*[a-z/!]|javascript:|[\x00-\x08\u202a-\u202e\u2066-\u2069]', x, re.I) for x in textos):
                 malos.append(f"{g.stem}: {i.get('com')} {i.get('url')}")
     print(f'REVISADOS {total} beneficios. ' + ('TODO SEGURO' if not malos and total else 'NO SE PUBLICA: ' + ' | '.join(malos[:8] or ['sin datos'])))
     return not malos and total > 0
@@ -200,7 +200,7 @@ def convertir(o, slug):
     # el monto fijo del portal no es confiable (toma el primer numero del texto): manda lo que dice el texto
     p = ((o.get('benefits') or [{}])[0] or {}).get('percentage') or 0
     dicho = re.search(rf'(?<![\d,.]){round(p)}\s*%', texto) or not re.search(r'\d\s*%', texto)
-    pct = f'{round(p)}%' if 0 < p <= 100 and dicho else ''
+    pct = f'{round(p)}%' if 0 < p <= 100 and dicho and (p > 1 or re.search(r'(?<![\d,.])1\s*%', texto)) else ''  # un 1 sin texto que lo diga es relleno
     puntos = bool(re.search(r'puntos\b', titulo, re.I))
     suelto = re.search(r'(?<![\d,.])(\d{1,2})\s*%', titulo) if not re.search(r'tasa|cae|inter[eé]s', titulo, re.I) else None
     big = monto(titulo) or (suelto and suelto[1] + '%') or pct or monto(largo) or ('Preventa' if re.search(r'preventa', texto, re.I) else '') or \
@@ -268,7 +268,7 @@ def convertir(o, slug):
 def leer_tarjetiando(srv):
     """Fichas de un banco en tarjetiando.cl: todas sus paginas y categorias."""
     slug, base = TARJETIANDO[srv], 'https://tarjetiando.cl'
-    cola, vistas, r, avisadas = [f'/banco/{slug}'], set(), {}, 0
+    cola, vistas, r, avisadas = [f'/banco/{slug}', '/categoria/bencina'], set(), {}, 0  # la pagina del banco no siempre enlaza sus fichas de bencina
     while cola and len(vistas) < 40:
         u = cola.pop(0)
         if u in vistas:
@@ -276,6 +276,8 @@ def leer_tarjetiando(srv):
         vistas.add(u)
         h = bajar(base + u)[0]
         cola += [x for x in re.findall(rf'href="(/(?:banco/{slug}/pagina/\d+|categoria/[\w-]+/{slug}(?:/pagina/\d+)?))"', h) if x not in vistas]
+        if u == '/categoria/bencina':
+            continue
         if '/pagina/' not in u and (m := re.search(r'(\d+)\s*(?:<!-- -->)?\s*descuentos? vigentes?', re.sub(r'<(?!!--)[^>]+>', '', h))):
             avisadas += int(m[1])
         cat = CAT_T.get(m[1], 'Otros') if (m := re.match(r'/categoria/([\w-]+)/', u)) else 'Comida'
@@ -338,6 +340,104 @@ def leer_heroes(srv):
     return [{k: v for k, v in i.items() if v} for i in r.values()], f'{len(r)} en {pag - 1} paginas'
 
 
+# tarjeta o banco que pide cada descuento en bencina: palabra que lo nombra -> id en la app
+BANCOS = {'mercado pago': 'mpago', 'falabella': 'falabella', 'scotiabank': 'scotia', 'tenpo': 'tenpo', 'bice': 'bice', 'security': 'security', 'consorcio': 'consorcio', 'hites': 'hites',
+          'ripley': 'ripley', 'abc': 'abc', 'sbpay': 'sbpay', 'mach': 'mach', 'santander': 'santander', 'itau': 'itau', 'coopeuch': 'coopeuch', 'lider bci': 'liderbci', 'bci': 'bci',
+          'internacional': 'internacional', 'bancoestado': 'bestado', 'banco estado': 'bestado', 'banco de chile': 'bchile', 'cencosud': 'cencosud', 'los heroes': 'heroes', 'entel': 'entel', 'wom': 'wom'}
+banco_de = lambda x: next((v for k, v in BANCOS.items() if re.search(rf'\b{k}', norm(x))), '*')
+limpio = lambda x: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', x))).strip()
+dias_de = lambda x: '*' if 'todos los dias' in norm(x) else ''.join(v for k, v in DIAS.items() if re.search(rf'\b{k}s?\b', norm(x)))
+
+
+def en_bancos(marca):
+    """Lo que publican los bancos sobre una bencinera: {id del banco: (dias, topes)}. Sirve para cruzar datos."""
+    r, base = {}, 'https://tarjetiando.cl/categoria/bencina'
+    for u in (base, base + '/pagina/2'):
+        try:
+            h = bajar(u)[0]
+        except Exception:
+            break
+        for at, cuerpo in re.findall(r'(?s)<article\b([^>]*)>(.*?)</article>', h):
+            a = {k: html.unescape(v) for k, v in re.findall(r'data-(\w+)="([^"]*)"', at)}
+            x = limpio(cuerpo)
+            if marca in norm(a.get('restaurante')) and a.get('hasta', '9') >= HOY.isoformat() and not re.search('parafina|automotriz', norm(a['restaurante'])):
+                d = re.search(r'D[ií]as: ([^.]+)\.', x)
+                ds, topes = r.setdefault(banco_de(a.get('banco', '').replace('-', ' ')), (set(), set()))
+                ds.update(dias_de(d[1]) if d else '')
+                topes.update(m[1] for m in re.finditer(r'(?:\btope|devoluci[oó]n mensual)[^.$]{0,25}(\$\d[\d.]*\d)', x, re.I))
+    return r
+
+
+def bencina(marca, banco, monto_, det, dias, medio, como, url, cruce):
+    con = banco_de(banco)
+    ds, topes = cruce.get(con, (set(), set()))
+    nota = [medio]
+    if con != '*' and ds and dias and set(dias) != ds:  # la bencinera y el banco no coinciden: no se afirma el dia
+        nombres = {v: k.replace('miercoles', 'miércoles').replace('sabado', 'sábado') for k, v in DIAS.items()}
+        nota.append(f"{marca} dice {' y '.join(nombres[d] for d in dias)}, y el banco, {' y '.join(nombres[d] for d in 'LMXJVSD' if d in ds)}: confirma el día en la app.")
+        dias = ''
+    if con != '*' and len(topes) == 1:
+        nota.append(f'Tope {next(iter(topes))}.')
+    return {'com': corto(f'{marca} con {banco}', 60), 'big': f'${monto_}/L', 'det': det, 'dias': dias, 'cat': 'Bencina', 'nota': ' '.join(n for n in nota if n), 'como': como, 'url': url, 'con': con}
+
+
+def leer_aramco(srv):
+    """Pagina oficial de alianzas de Aramco."""
+    url = 'https://www.aramcoestaciones.cl/alianzas-y-beneficios'
+    h, r, cruce = bajar(url)[0], {}, en_bancos('aramco')
+    for c in re.split(r'<div class="card-alliance[ "]', h)[1:]:
+        titulo, texto, banco = (limpio(m[1]) if (m := re.search(p, c, re.S)) else '' for p in (r'<h4[^>]*>(.*?)</h4>', r'<small>(.*?)</small>', r'<span class="badge[^>]*>(.*?)</span>'))
+        puntos = [limpio(x) for x in re.findall(r'<li>.*?<p>(.*?)</p>', c, re.S)]
+        dias = dias_de(next((x for x in puntos if re.search('todos los', x, re.I)), ''))
+        m = re.search(r'\$(\d{2,3})\b', titulo if banco else texto)
+        if banco and m:
+            medio = next((x for x in puntos if re.match('tarjeta', x, re.I)), '')
+            i = bencina('Aramco', banco, m[1], ('Hasta $' if 'hasta' in norm(titulo) else '$') + m[1] + ' de descuento por litro en combustible', dias, medio[:1] + medio[1:].lower() + '.' if medio else '',
+                        'Carga ese día y paga con esa tarjeta. Lo más seguro es pagar desde la App Aramco Estaciones. Pregunta antes de cargar.', url, cruce)
+        elif m and any('rut' in norm(x) for x in puntos):
+            quien = re.sub(r'^Beneficio ', '', titulo)
+            i = {'com': corto(f'Aramco para {quien}', 60), 'big': f'${m[1]}/L', 'det': corto(texto, 120), 'dias': dias, 'cat': 'Bencina', 'con': '*', 'url': url, 'como': 'Dicta tu RUT antes de cargar. Sirve cualquier medio de pago.',
+                 'nota': ('Solo si tu comuna está adherida. ' if re.search('municipal|amuch|achm', norm(quien)) else '') + ('El monto depende del combustible.' if 'hasta' in norm(texto) else '')}
+        elif norm(titulo).startswith('acumula') and dias:
+            i = {'com': 'Aramco', 'big': 'Puntos', 'det': corto(texto or titulo, 120), 'dias': dias, 'cat': 'Bencina', 'url': url, 'como': 'Paga con la App Aramco Estaciones y elige ahí qué acumular.'}
+        else:
+            continue
+        r.setdefault(clave(i), {k: v.strip() for k, v in i.items() if v.strip()})
+    return list(r.values()), f'{len(r)} en la pagina oficial'
+
+
+def leer_shell(srv):
+    """Calendario oficial de la App Shell: "Jueves: Scotiabank" y su descuento por litro."""
+    base, r, cruce = 'https://www.shell.cl/estaciones-de-servicio/app%20shell', {}, en_bancos('shell')
+    url = base + '.html'
+
+    def fichas(x):
+        if isinstance(x, dict):
+            yield x.get('title'), x.get('text')
+            for v in x.values():
+                yield from fichas(v)
+        elif isinstance(x, list):
+            for v in x:
+                yield from fichas(v)
+    for titulo, texto in fichas(json.loads(bajar(base + '.model.json')[0])):
+        if not isinstance(titulo, str) or not isinstance(texto, str):
+            continue
+        titulo, texto = limpio(titulo), limpio(texto)
+        if (m := re.fullmatch(r'([A-Za-zé áÁ]+): (.{2,40})', titulo)) and (dias := dias_de(m[1])) and (n := re.findall(r'\$(\d{2,3})\b', texto)):
+            tipo = re.search(r'\bcon tus? (.+?)\.?$', texto)
+            i = bencina('Shell', m[2], n[-1], corto(re.sub(r'\s+con tus? .+$', '', texto).replace('Dcto/Lt', 'de descuento por litro').replace('cashback en', 'devolución por litro en'), 120), dias, corto(tipo[1], 80) + '.' if tipo else '',
+                        'Agrega esa tarjeta en la App Shell y paga con la app el día indicado.', url, cruce)
+        elif 'puntos' in norm(titulo) and 'puntos shell' in norm(texto):
+            i = {'com': 'Shell', 'big': 'Puntos', 'det': 'Acumula Puntos Shell GO+ en cada carga', 'dias': '*', 'cat': 'Bencina', 'url': url, 'como': 'Paga con la App Shell. Después los cambias en la estación.'}
+        else:
+            continue
+        r.setdefault(clave(i), {k: v.strip() for k, v in i.items() if v.strip()})
+    return list(r.values()), f'{len(r)} en la pagina oficial'
+
+
+LECTORES = {'cheroes': leer_heroes, 'aramco': leer_aramco, 'shell': leer_shell}
+
+
 def a_mano(srv):
     """Apps sin lista publica: manual/<id>.json = {"revisado": "AAAA-MM-DD", "items": [...]} con el mismo formato."""
     d = json.loads((MANUAL / f'{srv}.json').read_text('utf-8'))
@@ -363,7 +463,7 @@ def sin_repetir(items):
 def entidad(srv):
     if srv not in PORTAL:
         try:
-            return srv, *(leer_tarjetiando(srv) if srv in TARJETIANDO else leer_heroes(srv) if srv == 'cheroes' else a_mano(srv))
+            return srv, *(leer_tarjetiando(srv) if srv in TARJETIANDO else LECTORES.get(srv, a_mano)(srv))
         except Exception as e:
             return srv, None, f'error: {e}'
     slug, crudas = PORTAL[srv], []
@@ -434,7 +534,7 @@ def main():
         sys.exit(0 if revisar_todo() else 1)
     if len(sys.argv) == 3 and sys.argv[1] in ('--cargas', '--comprobar'):
         return (cargas if sys.argv[1] == '--cargas' else comprobar)(sys.argv[2])
-    todas = list(dict.fromkeys([*PORTAL, *TARJETIANDO, 'cheroes', *(g.stem for g in sorted(MANUAL.glob('*.json')))]))
+    todas = list(dict.fromkeys([*PORTAL, *TARJETIANDO, *LECTORES, *(g.stem for g in sorted(MANUAL.glob('*.json')))]))
     pedidos = [a for a in sys.argv[1:] if a in todas] or todas
     DATOS.mkdir(exist_ok=True)
     listos, malos, filas, total = [], [], [], 0
@@ -450,7 +550,8 @@ def main():
                 filas.append(f'  {srv:14} NO SE CAMBIA. {msg}; ahora {len(items or [])}, antes {len(vivos)}')
                 continue
             antes = {clave(i): i for i in previos}
-            igual = lambda i: clave({**i, 'dias': ''})  # si solo se corrigio el dia, no es un beneficio nuevo
+            vago = lambda b: b == '1%' or not re.search(r'\d', b) or 'cuotas' in b
+            igual = lambda i: clave({**i, 'dias': '', **({'big': '', 'det': ''} if vago(i['big']) else {})})  # si solo se corrigio el dia o un monto vago, no es un beneficio nuevo
             conocidos = {igual(i): i for i in previos}
             nuevos = 0
             for i in items:
