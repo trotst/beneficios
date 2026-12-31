@@ -1,0 +1,9 @@
+{"fecha": "2026-12-31", "partes": 1, "items": [
+{"com": "Blue Express", "big": "25%", "det": "¡Envía con Blue Express y este beneficio de WOM!", "cat": "Transporte", "url": "https://www.wom.cl/beneficios/marcas/blue-express"},
+{"com": "Burger King", "big": "20%", "det": "¡El sabor de una hamburguesa King en tu boca!", "dias": "M", "cat": "Comida", "nota": "Tope $15.000. Compra mínima $3.000.", "url": "https://www.wom.cl/beneficios/marcas/app-burger-king"},
+{"com": "Cinépolis", "big": "20%", "det": "20% de descuento en el Combo WOM (Box Pop + 2 bebidas medianas)", "cat": "Cine", "hasta": "2027-03-31", "url": "https://www.wom.cl/beneficios/marcas/cinepolis-combo"},
+{"com": "Cinépolis", "big": "40%", "det": "40% de descuento en entradas 2D y 3D en salas tradicionales y PLUUS", "dias": "J", "cat": "Cine", "hasta": "2027-03-31", "url": "https://www.wom.cl/beneficios/marcas/cinepolis-entradas"},
+{"com": "KidZania", "big": "20%", "det": "Descubre la magia y diversión en Kidzania", "cat": "Panoramas", "url": "https://www.wom.cl/beneficios/marcas/kidzania-20"},
+{"com": "Lipigas", "big": "$7.000", "det": "Hasta $7.000 pesos de dcto", "dias": "*", "cat": "Comida", "url": "https://www.wom.cl/beneficios/marcas/lipigas"},
+{"com": "miCoca-Cola", "big": "20%", "det": "Compra mínima de $20.000 y máximo descuento aplicado de $20.000.", "cat": "Compras", "nota": "Compra mínima $20.000.", "url": "https://www.wom.cl/beneficios/marcas/coca-cola"}
+]}

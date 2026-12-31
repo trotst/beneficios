@@ -1,0 +1,9 @@
+{"fecha": "2026-12-31", "partes": 1, "items": [
+{"com": "Cabify", "big": "50%", "det": "Disfruta de 3 pasajes con 50% off", "cat": "Transporte", "url": "https://www.mercadopago.cl/landing/mastercard-cabify"},
+{"com": "Cinépolis", "big": "$8.990", "det": "2 entradas por $8.990 los domingos.", "dias": "D", "cat": "Cine", "url": "https://www.mercadopago.cl/landing/cinepolis-prepago-domingos"},
+{"com": "Gasco", "big": "15%", "det": "Disfruta de un 15% de devolución en tu compra en Gasconnect", "cat": "Comida", "url": "https://mercadopago.cl/landing/gasconnect"},
+{"com": "Gasco", "big": "50%", "det": "Disfruta de 50% de devolución en tu primera compra en Gasconnect", "cat": "Comida", "nota": "Puede ser solo para clientes nuevos.", "url": "https://www.mercadopago.cl/landing/gasco"},
+{"com": "Lipigas", "big": "20%", "det": "Disfruta 20% OFF en Lipigas", "cat": "Comida", "url": "https://mercadopago.cl/landing/lipigas"},
+{"com": "Lipigas", "big": "50%", "det": "Disfruta 50% de cashback en tu primera compra con tu tarjeta", "cat": "Comida", "nota": "Puede ser solo para clientes nuevos.", "url": "https://www.mercadopago.cl/landing/lipigas-nuevos"},
+{"com": "RappiPro", "big": "Gratis", "det": "Disfruta un mes gratis en RappiPro", "cat": "Delivery", "url": "https://mercadopago.cl/landing/rappi-pro"}
+]}
