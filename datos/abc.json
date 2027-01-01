@@ -1,3 +1,15 @@
-{"fecha": "2026-12-31", "partes": 1, "items": [
-{"com": "Despegar", "big": "20%", "det": "20% DCTO Paquetes, hoteles y actividades", "dias": "X", "cat": "Panoramas", "nota": "Tope $30.000.", "url": "https://portalbeneficios.cl/beneficios/tarjeta-abc"}
+{"fecha": "2027-01-01", "partes": 1, "items": [
+{"com": "Alvi Mayorista", "big": "10%", "det": "10% DCTO SIN TOPE", "dias": "V", "cat": "Compras", "url": "https://portalbeneficios.cl/beneficios/tarjeta-abc", "desde": "2027-01-01"},
+{"com": "Aramco", "big": "$150/L", "det": "$150 DCTO por litro por lt", "dias": "J", "cat": "Bencina", "nota": "Tope $10.000.", "url": "https://www.aramcoestaciones.cl/estaciones-de-servicio", "desde": "2027-01-01"},
+{"com": "Clínica Portal de Ortodoncia", "big": "62%", "det": "62% DCTO En especialidades", "dias": "*", "cat": "Salud", "url": "https://portalbeneficios.cl/beneficios/tarjeta-abc", "desde": "2027-01-01"},
+{"com": "Clínica Portal de Ortodoncia", "big": "75%", "det": "75% DCTO En tratamientos de ortodoncia", "dias": "*", "cat": "Salud", "url": "https://portalbeneficios.cl/beneficios/tarjeta-abc", "desde": "2027-01-01"},
+{"com": "CoderHouse", "big": "20%", "det": "20% DCTO Acumulable con otras promociones", "dias": "*", "cat": "Compras", "url": "https://portalbeneficios.cl/beneficios/tarjeta-abc", "desde": "2027-01-01"},
+{"com": "Farmaloop", "big": "20%", "det": "20% DCTO Presencial y web", "dias": "M", "cat": "Salud", "nota": "Tope $15.000.", "url": "https://portalbeneficios.cl/beneficios/tarjeta-abc", "desde": "2027-01-01"},
+{"com": "Lipigas", "big": "25%", "det": "25% DCTO En el total de tu compra", "dias": "*", "cat": "Comida", "url": "https://portalbeneficios.cl/beneficios/tarjeta-abc", "desde": "2027-01-01"},
+{"com": "Rappi", "big": "40%", "det": "40% DCTO En Restaurantes", "dias": "D", "cat": "Delivery", "nota": "Tope $10.000. Tarjetas: prepago.", "url": "https://portalbeneficios.cl/beneficios/tarjeta-abc", "desde": "2027-01-01"},
+{"com": "Smart Fit", "big": "$7.000", "det": "$7.000 DCTO en cuota mensual En tu cuota mensual", "dias": "*", "cat": "Salud", "url": "https://portalbeneficios.cl/beneficios/tarjeta-abc", "desde": "2027-01-01"},
+{"com": "SUPER 10", "big": "10%", "det": "10% DCTO SIN TOPE", "dias": "V", "cat": "Compras", "url": "https://portalbeneficios.cl/beneficios/tarjeta-abc", "desde": "2027-01-01"},
+{"com": "TRANSBANK", "big": "20%", "det": "20% DCTO En el total de tu compra", "dias": "J", "cat": "Otros", "nota": "Tope $10.000.", "url": "https://portalbeneficios.cl/beneficios/tarjeta-abc", "desde": "2027-01-01"},
+{"com": "TRANSBANK", "big": "40%", "det": "40% DCTO En Cines", "dias": "V", "cat": "Panoramas", "nota": "Tope $10.000.", "url": "https://portalbeneficios.cl/beneficios/tarjeta-abc", "desde": "2027-01-01"},
+{"com": "Unimarc", "big": "10%", "det": "10% DCTO SIN TOPE", "dias": "V", "cat": "Comida", "url": "https://portalbeneficios.cl/beneficios/tarjeta-abc", "desde": "2027-01-01"}
 ]}

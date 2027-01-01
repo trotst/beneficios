@@ -1,4 +1,4 @@
-{"fecha": "2026-12-31", "partes": 1, "items": [
+{"fecha": "2027-01-01", "partes": 1, "items": [
 {"com": "Al Filo Del Gaucho", "big": "10%", "det": "10% dscto. en cuchillos alfilodelgaucho.cl", "dias": "*", "cat": "Comida", "hasta": "2027-01-31", "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/205"},
 {"com": "Andes Salud preventivo", "big": "$20.000", "det": "A solo $20.000 preventivo salud.", "dias": "*", "cat": "Salud", "hasta": "2027-01-31", "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/171", "reg": ["Antofagasta", "Los Lagos", "Los Ríos", "Maule", "Ñuble", "Biobío"]},
 {"com": "Andes Salud", "big": "$35.000", "det": "A solo $35.000 preventivo oncológico.", "dias": "*", "cat": "Salud", "hasta": "2027-01-31", "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/11", "reg": ["Antofagasta", "Los Lagos", "Los Ríos", "Maule", "Ñuble", "Biobío"]},
@@ -20,7 +20,6 @@
 {"com": "Clínicas Everest", "big": "62%", "det": "Hasta 62% dscto. en prestaciones dentales sobre Arancel Base.", "dias": "*", "cat": "Salud", "hasta": "2027-01-31", "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/26"},
 {"com": "Clínicas RedSalud", "big": "$47.990", "det": "Por solo $47.990 pack prevención dental.", "dias": "*", "cat": "Salud", "hasta": "2027-01-31", "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/104"},
 {"com": "Clínicas RedSalud", "big": "60%", "det": "60% dcto. en prestaciones y especialidades dentales.", "dias": "*", "cat": "Salud", "hasta": "2027-01-31", "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/63"},
-{"com": "CoderHouse", "big": "20%", "det": "20% dscto. adicional en todos los cursos y carreras.", "dias": "*", "cat": "Compras", "hasta": "2027-01-31", "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/78"},
 {"com": "Colún", "big": "10%", "det": "10% dscto. en tiendas y mitiendacolun.cl", "dias": "*", "cat": "Compras", "hasta": "2027-01-31", "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/9"},
 {"com": "Coney Jump", "big": "25%", "det": "25% dscto. en 40 minutos de juego.", "dias": "LJ", "cat": "Panoramas", "hasta": "2027-01-31", "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/198", "reg": ["Metropolitana", "Antofagasta", "Coquimbo", "Valparaíso"]},
 {"com": "Coney Park", "big": "50%", "det": "50% dscto. en tus cargas: Paga $15.000 y juega $30.000.", "dias": "LJ", "cat": "Panoramas", "hasta": "2027-01-31", "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/199", "reg": ["Metropolitana", "Antofagasta", "Valparaíso"]},
@@ -69,10 +68,8 @@
 {"com": "Olympikus", "big": "20%", "det": "20% dscto. en zapatillas, vestuario y accesorios www.olympikus.cl", "cat": "Panoramas", "hasta": "2027-01-31", "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/44"},
 {"com": "Ópticas Bustorf", "big": "15%", "det": "15% dcto. en armazones ópticos y lentes de sol.", "dias": "*", "cat": "Salud", "hasta": "2027-01-31", "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/19", "reg": ["Metropolitana"]},
 {"com": "Ortodontik", "big": "55%", "det": "55% dscto. en prestaciones dentales.", "dias": "*", "cat": "Salud", "hasta": "2027-01-31", "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/209", "reg": ["Metropolitana"]},
-{"com": "Papa John’s", "big": "25%", "det": "25% dscto. en pizzas, comprando desde la App y web papajohns.cl", "cat": "Delivery", "hasta": "2027-01-31", "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/48"},
 {"com": "Parque Auco", "big": "10%", "det": "Hasta 10% dscto. en sepulturas.", "dias": "*", "cat": "Compras", "hasta": "2027-01-31", "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/80"},
 {"com": "Pedidos Ya Plus tiendas y regalos", "big": "40%", "det": "40% dscto. en Categoría Tiendas y Regalos en Pedidos Ya Plus.", "dias": "*", "cat": "Compras", "hasta": "2027-01-31", "nota": "Tope $10.000.", "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/212"},
-{"com": "Pedidos Ya Plus", "big": "$1.000", "det": "3 meses gratis + 3 meses a $1.000/mesen en Pedidos Ya Plus.", "dias": "*", "cat": "Otros", "hasta": "2027-01-31", "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/211"},
 {"com": "Pet woow", "big": "10%", "det": "10% dscto. adicional en artículos para mascotas.", "dias": "*", "cat": "Compras", "hasta": "2027-01-31", "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/166"},
 {"com": "Petrizzio", "big": "25%", "det": "25% dscto. en productos de belleza y cuidado personal.", "dias": "*", "cat": "Compras", "hasta": "2027-01-31", "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/32"},
 {"com": "Piccadilly", "big": "20%", "det": "20% dscto. en calzados Piccadilly.", "cat": "Compras", "hasta": "2027-01-31", "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/132"},
@@ -94,7 +91,6 @@
 {"com": "Streat Burger", "big": "$8.000", "det": "A solo $8.000 Combo West.", "dias": "L", "cat": "Comida", "hasta": "2027-01-31", "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/191", "reg": ["Metropolitana"]},
 {"com": "Super Zoo", "big": "20%", "det": "20% dscto. en la primera compra en SuperZoo.cl", "dias": "M", "cat": "Compras", "hasta": "2027-01-31", "nota": "Puede ser solo para clientes nuevos.", "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/207"},
 {"com": "Tarjetas de crédito Coopeuch", "big": "3 cuotas", "det": "3 cuotas sin interés pagando con tu Tarjeta de Crédito Coopeuch.", "dias": "*", "cat": "Otros", "hasta": "2027-01-31", "nota": "Con tarjeta de crédito.", "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/89"},
-{"com": "Tefal Store", "big": "10%", "det": "10% dscto. adicional en electrodomésticos tefalstore.cl", "dias": "*", "cat": "Compras", "hasta": "2027-01-31", "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/156"},
 {"com": "Thomas.cl", "big": "20%", "det": "20% dscto. en electrodomésticos y climatización para tu hogar en www.thomas.cl", "dias": "*", "cat": "Compras", "hasta": "2027-01-31", "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/57"},
 {"com": "Tika", "big": "20%", "det": "20% dscto. en snacks en tikafoods.com", "dias": "*", "cat": "Salud", "hasta": "2027-01-31", "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/201"},
 {"com": "Totto", "big": "25%", "det": "25% dscto. en maletas, mochilas y accesorios.", "dias": "*", "cat": "Compras", "hasta": "2027-01-31", "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/69"},
@@ -109,6 +105,5 @@
 {"com": "Viña Emiliana", "big": "20%", "det": "20% dscto. en tours, degustaciones y venta presencial", "dias": "*", "cat": "Otros", "hasta": "2027-01-31", "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/130"},
 {"com": "Viña Estampa", "big": "20%", "det": "20% dscto. en tours de tiendaestampa.com y presencial", "dias": "*", "cat": "Otros", "hasta": "2027-01-31", "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/184"},
 {"com": "Viñamar", "big": "40%", "det": "Hasta 40% dscto. en experiencias tour y degustación y compra de vinos en vinamar.cl", "dias": "*", "cat": "Otros", "hasta": "2027-01-31", "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/195"},
-{"com": "Vincenzi", "big": "10%", "det": "10% dscto. adicional en terrazas Vincenzi.", "dias": "*", "cat": "Compras", "hasta": "2027-01-31", "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/165"},
 {"com": "VTR", "big": "$18.000", "det": "Hasta $18.000 dscto. mensual + Netflix GRATIS", "dias": "*", "cat": "Compras", "hasta": "2027-01-31", "nota": "Puede ser solo para clientes nuevos.", "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/56"}
 ]}

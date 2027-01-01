@@ -1,4 +1,4 @@
-{"fecha": "2026-12-31", "partes": 1, "items": [
+{"fecha": "2027-01-01", "partes": 1, "items": [
 {"com": "Acuario Vivamar", "big": "25%", "det": "25% dcto. en entradas a Acuario Viva Mar de Ritoque", "cat": "Panoramas", "url": "https://www.entel.cl/beneficios/descuentos/vivamar"},
 {"com": "Adidas", "big": "20%", "det": "20% dcto. en catálogo seleccionado", "cat": "Panoramas", "url": "https://www.entel.cl/beneficios/descuentos/adidas"},
 {"com": "AgendaPro", "big": "40%", "det": "40% dcto. en belleza y bienestar los miércoles", "dias": "X", "cat": "Salud", "url": "https://www.entel.cl/beneficios/descuentos/agendapro"},
@@ -42,7 +42,6 @@
 {"com": "Glam & Co", "big": "20%", "det": "20% de descuento de lunes a jueves en salones.", "dias": "LMXJ", "cat": "Salud", "url": "https://www.entel.cl/beneficios/descuentos/glamco"},
 {"com": "Glampi", "big": "20%", "det": "Hasta 20% dcto. en Glampi y hoteles, todos los días", "dias": "*", "cat": "Panoramas", "url": "https://www.entel.cl/beneficios/descuentos/glampi"},
 {"com": "GMO", "big": "10%", "det": "Desde 10% de dcto. en anteojos ópticos, de contacto y de sol", "cat": "Compras", "url": "https://www.entel.cl/beneficios/descuentos/gmo"},
-{"com": "GRDS", "big": "20%", "det": "20% dcto. durante octubre, noviembre y diciembre.", "cat": "Comida", "url": "https://www.entel.cl/beneficios/descuentos/grds"},
 {"com": "Green Lab", "big": "15%", "det": "15% dcto de sábado a miércoles", "dias": "LMXSD", "cat": "Salud", "url": "https://www.entel.cl/beneficios/descuentos/green-lab"},
 {"com": "Happyland", "big": "15%", "det": "15% dcto. cumpleaños, 1 hora de juegos por $15.000", "cat": "Panoramas", "url": "https://www.entel.cl/beneficios/descuentos/happyland"},
 {"com": "HOTEL MANTAGUA", "big": "30%", "det": "30% dcto. en estadía de una noche con desayuno incluido", "cat": "Panoramas", "url": "https://www.entel.cl/beneficios/descuentos/hotel-mantagua"},
@@ -51,7 +50,6 @@
 {"com": "Karün", "big": "25%", "det": "25% dcto. en anteojos de sol", "cat": "Panoramas", "url": "https://www.entel.cl/beneficios/descuentos/karun"},
 {"com": "Klean Kanteen", "big": "30%", "det": "Hasta 30% dcto.", "cat": "Panoramas", "url": "https://www.entel.cl/beneficios/descuentos/klean-kanteen"},
 {"com": "La Barra de CCU", "big": "$7.000", "det": "$7.000 de dcto. En compras desde $35.000", "cat": "Comida", "url": "https://www.entel.cl/beneficios/descuentos/la-barra-de-ccu"},
-{"com": "La Oreja de Van Gogh", "big": "Ver", "det": "La Oreja de Van Gogh Noviembre 2027", "cat": "Panoramas", "url": "https://www.entel.cl/beneficios/eventos/la-oreja-de-van-gogh-noviembre-2027"},
 {"com": "La Tercera Digital", "big": "40%", "det": "40% dcto. suscripción digital", "cat": "Salud", "url": "https://www.entel.cl/beneficios/descuentos/la-tercera-digital"},
 {"com": "Late", "big": "Dcto.", "det": "Dctos. en productos y recargas de botellones", "cat": "Otros", "url": "https://www.entel.cl/beneficios/descuentos/late"},
 {"com": "Librería Nacional", "big": "15%", "det": "15% de descuento en compras online y presencial", "cat": "Otros", "url": "https://www.entel.cl/beneficios/descuentos/libreria-nacional"},

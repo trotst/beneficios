@@ -1,9 +1,14 @@
-{"fecha": "2026-12-31", "partes": 1, "items": [
-{"com": "Blue Express", "big": "25%", "det": "¡Envía con Blue Express y este beneficio de WOM!", "cat": "Transporte", "url": "https://www.wom.cl/beneficios/marcas/blue-express"},
-{"com": "Burger King", "big": "20%", "det": "¡El sabor de una hamburguesa King en tu boca!", "dias": "M", "cat": "Comida", "nota": "Tope $15.000. Compra mínima $3.000.", "url": "https://www.wom.cl/beneficios/marcas/app-burger-king"},
-{"com": "Cinépolis", "big": "20%", "det": "20% de descuento en el Combo WOM (Box Pop + 2 bebidas medianas)", "cat": "Cine", "hasta": "2027-03-31", "url": "https://www.wom.cl/beneficios/marcas/cinepolis-combo"},
-{"com": "Cinépolis", "big": "40%", "det": "40% de descuento en entradas 2D y 3D en salas tradicionales y PLUUS", "dias": "J", "cat": "Cine", "hasta": "2027-03-31", "url": "https://www.wom.cl/beneficios/marcas/cinepolis-entradas"},
-{"com": "KidZania", "big": "20%", "det": "Descubre la magia y diversión en Kidzania", "cat": "Panoramas", "url": "https://www.wom.cl/beneficios/marcas/kidzania-20"},
+{"fecha": "2027-01-01", "partes": 1, "items": [
+{"com": "Burger King", "big": "20%", "det": "Descuento", "cat": "Comida", "url": "https://www.wom.cl/beneficios/marcas/app-burger-king", "desde": "2027-01-01"},
+{"com": "Cinépolis", "big": "20%", "det": "Combo WOM 20% DE DESCUENTO", "cat": "Cine", "url": "https://www.wom.cl/beneficios/marcas/cinepolis-combo", "desde": "2027-01-01"},
+{"com": "Cinépolis", "big": "40%", "det": "40% de descuento en entradas 2D y 3D en salas tradicionales y PLUUS", "cat": "Cine", "hasta": "2027-03-31", "url": "https://www.wom.cl/beneficios/marcas/cinepolis-entradas"},
+{"com": "Domino’s Pizza", "big": "40%", "det": "Todos los lunes con WOM", "dias": "L", "cat": "Delivery", "url": "https://www.wom.cl/beneficios/marcas/dominospizza", "desde": "2027-01-01"},
+{"com": "Farmacias Ahumada", "big": "20%", "det": "Descuento", "cat": "Salud", "url": "https://www.wom.cl/beneficios/marcas/farmacias-ahumada", "desde": "2027-01-01"},
+{"com": "Flixbus", "big": "15%", "det": "¡Sube a bordo, relájate y disfruta del viaje con Flixbus!", "cat": "Panoramas", "hasta": "2027-12-31", "url": "https://www.wom.cl/beneficios/marcas/flixbus-15", "desde": "2027-01-01"},
+{"com": "KidZania", "big": "25%", "det": "Descubre la magia y diversión en Kidzania", "cat": "Panoramas", "url": "https://www.wom.cl/beneficios/marcas/kidzania-25", "desde": "2027-01-01"},
+{"com": "La Barra", "big": "$5.000", "det": "¡Eleva tu copa con este descuento en La Barra!", "cat": "Comida", "url": "https://www.wom.cl/beneficios/marcas/labarra", "desde": "2027-01-01"},
+{"com": "LG", "big": "10%", "det": "Descuento", "cat": "Compras", "url": "https://www.wom.cl/beneficios/marcas/lg", "desde": "2027-01-01"},
 {"com": "Lipigas", "big": "$7.000", "det": "Hasta $7.000 pesos de dcto", "dias": "*", "cat": "Comida", "url": "https://www.wom.cl/beneficios/marcas/lipigas"},
+{"com": "Marley Coffee", "big": "Ver", "det": "Disfruta el aroma y sabor de un buen café", "dias": "J", "cat": "Comida", "hasta": "2027-03-31", "nota": "Tope $60.000.", "url": "https://www.wom.cl/beneficios/marcas/marleycoffee", "desde": "2027-01-01"},
 {"com": "miCoca-Cola", "big": "20%", "det": "Compra mínima de $20.000 y máximo descuento aplicado de $20.000.", "cat": "Compras", "nota": "Compra mínima $20.000.", "url": "https://www.wom.cl/beneficios/marcas/coca-cola"}
 ]}
